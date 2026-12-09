@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faizah Mappanyompa Rukka — Data Scientist</title>
+    <meta name="description" content="Data scientist with a Master's in Human Intelligence and AI from Kyushu Institute of Technology. Projects, research, publications and contact." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500&text=%E3%83%95%E3%82%A1%E3%82%A4%E3%82%B6&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/home.css" />
+  </head>
+  <body>
+    <a class="skip" href="#about">Skip to content</a>
+
+    <!-- Shell: left rail + top bar (ref. 1) -->
+    <aside class="rail">
+      <button class="rail__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="visually-hidden">Open menu</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <nav class="rail__dots" aria-label="Pages" data-dots></nav>
+    </aside>
+
+    <header class="topbar">
+      <a class="wordmark" href="#home" data-goto>Faizah Rukka</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#about" data-goto>About</a>
+        <a href="#projects" data-goto>Projects</a>
+        <a href="#research" data-goto>Research</a>
+        <a href="#publications" data-goto>Publications</a>
+        <a href="#leadership" data-goto>Leadership</a>
+        <a href="#contact" data-goto>Contact</a>
+      </nav>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="#home" data-goto>Home</a>
+        <a href="#about" data-goto>About</a>
+        <a href="#projects" data-goto>Projects</a>
+        <a href="#research" data-goto>Research &amp; teaching</a>
+        <a href="#publications" data-goto>Publications</a>
+        <a href="#leadership" data-goto>Leadership</a>
+        <a href="#contact" data-goto>Contact</a>
+      </nav>
+    </div>
+
+    <main class="pages">
+      <!-- ============ HOME (ref. 1) ============ -->
+      <section class="page page--home" id="home" data-title="Home">
+        <div class="hero">
+          <div class="hero__text">
+            <p class="hero__kicker">Data scientist</p>
+            <h1 class="hero__name" tabindex="-1">Faizah.</h1>
+            <p class="hero__lede">
+              I hold a Master's in Human Intelligence and AI from Kyushu Institute of Technology. I study how people express emotion through words, colours and hand gestures, and I build models that turn that kind of messy data into something
+              anyone can read.
+            </p>
+            <p class="hero__meta">Based in Indonesia, open to relocation. Three peer-reviewed papers, one best presentation award.</p>
+            <a class="pill pill--red" href="#projects" data-goto><span class="pill__icon" aria-hidden="true"></span>See my projects</a>
+          </div>
+
+          <figure class="hero__figure">
+            <!-- Grey photo; the red lantern alone is revealed in colour through a brushed "sun" -->
+            <svg class="hero__photo" viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Faizah standing beneath the large red lantern at Sensō-ji, Tokyo">
+              <defs>
+                <filter id="grey"><feColorMatrix type="saturate" values="0" /><feComponentTransfer><feFuncR type="linear" slope="1.1" intercept="-0.02" /><feFuncG type="linear" slope="1.1" intercept="-0.02" /><feFuncB type="linear" slope="1.1" intercept="-0.02" /></feComponentTransfer></filter>
+                <filter id="vivid"><feColorMatrix type="saturate" values="1.7" /></filter>
+                <filter id="brush" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="7" result="n" />
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+                <linearGradient id="fadeL" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" /><stop offset="0.24" stop-color="#fff" /></linearGradient>
+                <linearGradient id="fadeT" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" /><stop offset="0.07" stop-color="#fff" /></linearGradient>
+                <mask id="edge" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1600"><rect width="1200" height="1600" fill="url(#fadeL)" /></mask>
+                <mask id="edgeT" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1600"><rect width="1200" height="1600" fill="url(#fadeT)" /></mask>
+                <mask id="sun" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1600"><circle class="hero__sun" cx="690" cy="270" r="330" fill="#fff" filter="url(#brush)" /></mask>
+                <mask id="me" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1600"><image href="assets/images/profile-images/profile-hero-mask.png" width="1200" height="1600" preserveAspectRatio="none" /></mask>
+              </defs>
+              <g mask="url(#edge)">
+                <g mask="url(#edgeT)">
+                  <image href="assets/images/profile-images/profile-hero.jpg" width="1200" height="1600" filter="url(#grey)" />
+                  <image href="assets/images/profile-images/profile-hero.jpg" width="1200" height="1600" filter="url(#vivid)" mask="url(#sun)" />
+                  <image href="assets/images/profile-images/profile-hero.jpg" width="1200" height="1600" mask="url(#me)" />
+                </g>
+              </g>
+            </svg>
+            <span class="hero__jp" lang="ja" aria-hidden="true">ファイザ</span>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="page" id="about" data-title="About">
+        <div class="sheet">
+          <p class="sheet__label"><span class="dot" aria-hidden="true"></span>About</p>
+          <div class="sheet__body">
+            <h2 class="headline" tabindex="-1">Where I studied and<br />what I work with.</h2>
+
+            <ol class="edu">
+              <li class="edu__row">
+                <div>
+                  <h3>Kyushu Institute of Technology</h3>
+                  <p class="muted">Master's in Human Intelligence and AI, Prof. Kaori Yoshida Lab. Kitakyushu, Japan.</p>
+                </div>
+                <div>
+                  <p>Thesis: <em>Fuzzy Sentiment Analysis for Hand Gesture Interpretation in Word Expression</em></p>
+                  <p class="muted">GPA 3.84 / 4.00. Best Student Presentation Award, ICBAKE 2025.</p>
+                </div>
+                <p class="edu__date">2024–2026</p>
+              </li>
+              <li class="edu__row">
+                <div>
+                  <h3>Universitas Hasanuddin</h3>
+                  <p class="muted">Bachelor of Information Systems. Makassar, Indonesia.</p>
+                </div>
+                <div>
+                  <p>Thesis: <em>Public Sentiment Analysis Toward Demonstrations in Indonesia on YouTube Using IndoBERT, Naive Bayes and SVM</em></p>
+                  <p class="muted">GPA 3.88 / 4.00. Most Outstanding Student, Information Systems (2022).</p>
+                </div>
+                <p class="edu__date">2020–2024</p>
+              </li>
+            </ol>
+
+            <div class="about-grid">
+              <div>
+                <h3 class="minor">Technical skills</h3>
+                <dl class="skills">
+                  <dt>Languages</dt>
+                  <dd>Python, SQL</dd>
+                  <dt>Data engineering</dt>
+                  <dd>TFX pipelines, ingestion, cleaning, validation, transformation, web scraping, Pandas, NumPy</dd>
+                  <dt>Analysis and statistics</dt>
+                  <dd>Hypothesis testing, regression, classification, clustering, ARIMA forecasting, EDA, experimental design</dd>
+                  <dt>ML and deployment</dt>
+                  <dd>scikit-learn, TensorFlow, XGBoost, Railway, Prometheus, Google Cloud, Git</dd>
+                  <dt>Visualization</dt>
+                  <dd>Tableau (certified), Streamlit</dd>
+                </dl>
+              </div>
+              <div>
+                <h3 class="minor">Training</h3>
+                <ul class="plain">
+                  <li><strong>Bangkit Academy 2023, Machine Learning Path</strong><span class="muted">Google, GoTo, Traveloka. Selected among 4,520 of 47,000+ applicants. Feb–Jul 2023.</span></li>
+                  <li><strong>Virtual Internship: Data Scientist</strong><span class="muted">id/x partners × Rakamin Academy. Oct 2023.</span></li>
+                  <li><strong>Virtual Internship: Data Scientist</strong><span class="muted">Kalbe Nutritionals × Rakamin Academy. Aug 2023.</span></li>
+                  <li><strong>AWS re/Start</strong><span class="muted">Orbit Future Academy Indonesia. A 7-week fast-track program in cloud computing skills. Ongoing.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="minor">Certifications</h3>
+                <ul class="plain">
+                  <li><strong>TensorFlow Developer Certificate</strong><span class="muted">Oct 2023</span></li>
+                  <li><strong>Machine Learning Specialization</strong><span class="muted">DeepLearning.AI, Apr 2023</span></li>
+                  <li><strong>Mathematics for Machine Learning</strong><span class="muted">Imperial College London, Mar 2023</span></li>
+                  <li><strong>Tableau International Specialist</strong><span class="muted">Data Academy, Nov 2022</span></li>
+                </ul>
+                <h3 class="minor">Languages</h3>
+                <p class="muted">Indonesian (native), English (upper intermediate), Japanese (intermediate)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS (ref. 2) ============ -->
+      <section class="page" id="projects" data-title="Projects">
+        <div class="sheet">
+          <p class="sheet__label"><span class="dot" aria-hidden="true"></span>Projects</p>
+          <div class="sheet__body">
+            <div class="head-row">
+              <h2 class="headline" tabindex="-1">Selected data<br />science projects.</h2>
+              <a class="pill pill--red" href="https://github.com/faizahmp" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>View GitHub</a>
+            </div>
+
+            <div class="works">
+              <article class="work work--wide">
+                <a class="work__media" href="projects/project-water-quality.html" tabindex="-1" aria-hidden="true"><img src="assets/images/project-1-images/img-aiseminar.jpg" alt="" loading="lazy" /></a>
+                <div class="work__body">
+                  <div>
+                    <p class="work__date">Aug 2025 <span class="work__award">1st place, best demonstration</span></p>
+                    <h3 class="work__title">Water Quality Anomaly Detection.</h3>
+                    <p class="work__desc">An automated pipeline that ingests sensor data, flags anomalies with reconstructive reservoir computing on a Jetson Nano, triggers water transfer and LINE alerts, and feeds a Streamlit dashboard.</p>
+                    <p class="work__links"><a href="https://github.com/faizahmp/water-quality-detection" target="_blank" rel="noreferrer">Repository</a><a href="https://github.com/faizahmp/water-quality-detection/blob/main/Group_J2.pdf" target="_blank" rel="noreferrer">Slides</a></p>
+                  </div>
+                  <a class="pill pill--ghost" href="projects/project-water-quality.html"><span class="pill__icon" aria-hidden="true"></span>Read case study</a>
+                </div>
+              </article>
+
+              <article class="work work--wide">
+                <a class="work__media work__media--type fit-line" style="--fit: 15.8" href="projects/project-cardiovascular.html" tabindex="-1" aria-hidden="true"><span>Cardiovascular</span><span>Disease</span><span>Detection</span></a>
+                <div class="work__body">
+                  <div>
+                    <p class="work__date">Jul 2024</p>
+                    <h3 class="work__title">Cardiovascular Disease Detection.</h3>
+                    <p class="work__desc">A neural network classifier built in TensorFlow, deployed to production on Railway, with request and system metrics monitored in Prometheus. 73.57% validation accuracy.</p>
+                    <p class="work__links"><a href="https://github.com/faizahmp/Cardiovaskular-Detection-MLOps/tree/main" target="_blank" rel="noreferrer">Repository</a><a href="https://www.kaggle.com/datasets/colewelkins/cardiovascular-disease/data" target="_blank" rel="noreferrer">Dataset</a></p>
+                  </div>
+                  <a class="pill pill--ghost" href="projects/project-cardiovascular.html"><span class="pill__icon" aria-hidden="true"></span>Read case study</a>
+                </div>
+              </article>
+
+              <article class="work">
+                <a class="work__media work__media--type fit-line" style="--fit: 9.5" href="projects/project-fake-news.html" tabindex="-1" aria-hidden="true"><span>Fake</span><span>News</span><span>Detection</span></a>
+                <div class="work__body">
+                  <div>
+                    <p class="work__date">Jul 2024</p>
+                    <h3 class="work__title">Fake News Detection.</h3>
+                    <p class="work__desc">A TFX pipeline on the WELFake dataset: preprocessing, a neural text classifier, and evaluation by AUC and confusion matrix. 89.79% validation accuracy.</p>
+                    <p class="work__links"><a href="https://github.com/faizahmp/Fake-News-Detection-MLOps" target="_blank" rel="noreferrer">Repository</a></p>
+                  </div>
+                  <a class="pill pill--ghost" href="projects/project-fake-news.html"><span class="pill__icon" aria-hidden="true"></span>Read</a>
+                </div>
+              </article>
+
+              <article class="work">
+                <div class="work__media work__media--type" aria-hidden="true">
+                  <span>IndoBERT</span><span>Naive Bayes</span><span>SVM</span>
+                </div>
+                <div class="work__body">
+                  <div>
+                    <p class="work__date">May 2024, bachelor's thesis</p>
+                    <h3 class="work__title">Public Sentiment on YouTube.</h3>
+                    <p class="work__desc">Collected YouTube comments on demonstrations in Indonesia and compared IndoBERT, Naive Bayes and SVM for sentiment classification.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="work">
+                <a class="work__media" href="projects/project-time-series.html" tabindex="-1" aria-hidden="true"><img src="assets/images/project-4-images/img-timeseries.png" alt="" loading="lazy" /></a>
+                <div class="work__body">
+                  <div>
+                    <p class="work__date">Oct 2023</p>
+                    <h3 class="work__title">Sales Forecasting and Segmentation.</h3>
+                    <p class="work__desc">ARIMA forecasts of daily sales for food demand planning, and K-Means customer segments to guide personalised marketing.</p>
+                    <p class="work__links"><a href="https://github.com/faizahmp/Time-Series-Prediction-and-Segmentation-Customer" target="_blank" rel="noreferrer">Repository</a></p>
+                  </div>
+                  <a class="pill pill--ghost" href="projects/project-time-series.html"><span class="pill__icon" aria-hidden="true"></span>Read</a>
+                </div>
+              </article>
+
+              <article class="work">
+                <a class="work__media" href="projects/project-bike-dashboard.html" tabindex="-1" aria-hidden="true"><img src="assets/images/project-5-images/img-dashboard.png" alt="" loading="lazy" /></a>
+                <div class="work__body">
+                  <div>
+                    <p class="work__date">Oct 2023</p>
+                    <h3 class="work__title">Bike Rental Dashboard.</h3>
+                    <p class="work__desc">An interactive Streamlit dashboard exploring rental demographics, seasonality and hourly demand.</p>
+                    <p class="work__links"><a href="https://github.com/faizahmp/dashboard-rental-bike-systems/tree/main" target="_blank" rel="noreferrer">Repository</a><a href="https://dashboard-rental-bike-systems-bk7umabzghc6ebqspkilfs.streamlit.app/" target="_blank" rel="noreferrer">Live demo</a></p>
+                  </div>
+                  <a class="pill pill--ghost" href="projects/project-bike-dashboard.html"><span class="pill__icon" aria-hidden="true"></span>Read</a>
+                </div>
+              </article>
+
+              <article class="work">
+                <a class="work__media" href="projects/project-credit-score.html" tabindex="-1" aria-hidden="true"><img src="https://miro.medium.com/v2/1*i8NHmsVH7cjPdQSjUfdXag.jpeg" alt="" loading="lazy" /></a>
+                <div class="work__body">
+                  <div>
+                    <p class="work__date">Sep 2023</p>
+                    <h3 class="work__title">Customer Credit Risk Prediction.</h3>
+                    <p class="work__desc">EDA on loan applications to find borrower risk factors, then Decision Tree, Random Forest and XGBoost compared. XGBoost reached 97.61%.</p>
+                    <p class="work__links"><a href="https://github.com/faizahmp/credit-score-prediction/tree/main" target="_blank" rel="noreferrer">Repository</a></p>
+                  </div>
+                  <a class="pill pill--ghost" href="projects/project-credit-score.html"><span class="pill__icon" aria-hidden="true"></span>Read</a>
+                </div>
+              </article>
+
+              <article class="work">
+                <a class="work__media" href="projects/project-emergenz.html" tabindex="-1" aria-hidden="true"><img src="assets/images/project-7-images/img-emergenz-ui.png" alt="" loading="lazy" /></a>
+                <div class="work__body">
+                  <div>
+                    <p class="work__date">Jun 2023, Bangkit capstone</p>
+                    <h3 class="work__title">EmergenZ.</h3>
+                    <p class="work__desc">An article recommendation model with embeddings and a Bidirectional LSTM, shipped inside an Android emergency response app with mobile and cloud teammates.</p>
+                    <p class="work__links"><a href="https://github.com/orgs/EmergenZ-Team/repositories" target="_blank" rel="noreferrer">Repository</a></p>
+                  </div>
+                  <a class="pill pill--ghost" href="projects/project-emergenz.html"><span class="pill__icon" aria-hidden="true"></span>Read</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESEARCH, TEACHING & MENTORING (ref. 3) ============ -->
+      <section class="page" id="research" data-title="Research and teaching">
+        <div class="sheet sheet--single">
+          <div class="sheet__body">
+            <h2 class="headline" tabindex="-1">Research, teaching<br />and mentoring.</h2>
+            <div class="roles">
+              <article class="role">
+                <svg class="glyph" data-glyph="cone" viewBox="0 0 120 100" aria-hidden="true"></svg>
+                <h3>Graduate Researcher.</h3>
+                <p class="role__where">Yoshida Lab, Kyushu Institute of Technology. Oct 2024 – Sep 2026.</p>
+                <p class="muted">Designed tea-tasting experiments with 50 participants to study how people express emotion through hand gestures, words and colours. Built a fuzzy rule-based model of gesture intention, published in MDPI <em>Mathematics</em>, and analysed word–colour associations with the HSV model.</p>
+              </article>
+              <article class="role">
+                <svg class="glyph" data-glyph="hex" viewBox="0 0 120 100" aria-hidden="true"></svg>
+                <h3>Undergraduate Researcher.</h3>
+                <p class="role__where">Universitas Hasanuddin. 2023 – 2024.</p>
+                <p class="muted">Bachelor's thesis on public sentiment toward demonstrations in Indonesia: scraped YouTube comments and compared IndoBERT with Naive Bayes and SVM classifiers.</p>
+              </article>
+              <article class="role">
+                <svg class="glyph" data-glyph="arcs" viewBox="0 0 120 100" aria-hidden="true"></svg>
+                <h3>Machine Learning Mentor.</h3>
+                <p class="role__where">Bangkit Academy 2024 (Google, GoTo, Traveloka). Feb – Jul 2024.</p>
+                <p class="muted">Mentored 20 students in AI, data analysis and programming through weekly online sessions.</p>
+              </article>
+              <article class="role">
+                <svg class="glyph" data-glyph="blob" viewBox="0 0 120 100" aria-hidden="true"></svg>
+                <h3>Laboratory Assistant.</h3>
+                <p class="role__where">Algorithms and Programming with Python, Universitas Hasanuddin. Aug – Dec 2023.</p>
+                <p class="muted">Assisted 50 students in a Python programming course and gave one-to-one help with assignments.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PUBLICATIONS (ref. 4) ============ -->
+      <section class="page" id="publications" data-title="Publications">
+        <div class="sheet sheet--single">
+          <div class="sheet__body">
+            <h2 class="headline" tabindex="-1">Peer-reviewed<br />publications.</h2>
+            <ol class="pubs">
+              <li class="pub">
+                <figure class="pub__media">
+                  <img src="assets/images/publications-images/web-nlpir.jpg" alt="Faizah presenting the tea-tasting study at NLPIR 2025, Kyushu University" loading="lazy" style="object-position: 50% 60%" />
+                </figure>
+                <div class="pub__text">
+                  <a class="pub__title" href="https://doi.org/10.1007/978-3-032-20897-2_16" target="_blank" rel="noreferrer">Study of Emotional Word–Color Association in Tea-Tasting Experiment</a>
+                  <p class="pub__venue">NLPIR 2025. <em>Advances in Natural Language Processing and Information Retrieval</em>, Springer Nature, pp. 227–241.</p>
+                  <p class="pub__authors"><b>Rukka, F. M.</b>, Silpani, D. C., &amp; Yoshida, K.</p>
+                </div>
+                <p class="pub__year">2026</p>
+              </li>
+              <li class="pub">
+                <figure class="pub__media pub__media--type" aria-hidden="true">
+                  <span class="pub__journal">Mathe&shy;matics</span>
+                  <span class="pub__vol">MDPI<br />Vol. 13, 3118</span>
+                </figure>
+                <div class="pub__text">
+                  <a class="pub__title" href="https://doi.org/10.3390/math13193118" target="_blank" rel="noreferrer">Fuzzy Rule-Based Interpretation of Hand Gesture Intentions</a>
+                  <p class="pub__venue">Journal article. <em>Mathematics</em> (MDPI), 13, 3118.</p>
+                  <p class="pub__authors">Silpani, D. C., <b>Rukka, F. M.</b>, &amp; Yoshida, K.</p>
+                </div>
+                <p class="pub__year">2025</p>
+              </li>
+              <li class="pub">
+                <figure class="pub__media">
+                  <img src="assets/images/publications-images/web-icbake.jpg" alt="Faizah holding the best student presentation certificate at ICBAKE 2025, with her co-authors" loading="lazy" style="object-position: 50% 42%" />
+                  <figcaption class="pub__badge">Best student presentation award</figcaption>
+                </figure>
+                <div class="pub__text">
+                  <a class="pub__title" href="https://doi.org/10.69333/icbake.2025.0_106" target="_blank" rel="noreferrer">Fuzzy Sentiment Analysis for Hand Gesture Interpretation in Words Expression</a>
+                  <p class="pub__venue">ICBAKE 2025, Fukuoka. <em>Proceedings of Computer Information Systems, Biometrics and Kansei Engineering</em>, pp. 106–119.</p>
+                  <p class="pub__authors"><b>Rukka, F. M.</b>, Silpani, D. C., &amp; Yoshida, K.</p>
+                  <a class="pub__more" href="https://www.kyutech.ac.jp/english/en-news/topics/entry-11620.html" target="_blank" rel="noreferrer">Read the Kyutech news story</a>
+                </div>
+                <p class="pub__year">2025</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LEADERSHIP & COMPETITIONS (ref. 6) ============ -->
+      <section class="page" id="leadership" data-title="Leadership">
+        <div class="sheet sheet--single">
+          <div class="sheet__body">
+            <h2 class="headline" tabindex="-1">Leadership and<br />competitions.</h2>
+            <div class="feats">
+              <article class="feat feat--big">
+                <a class="feat__tile" href="leadership/foreign-students-association.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/images/leadership-images/img-kitfsaw.jpg" alt="Faizah speaking at a Foreign Students Association event" loading="lazy" width="750" height="1000" style="object-position: 50% 42%" />
+                </a>
+                <p class="feat__date">Mar 2025 – Mar 2026</p>
+                <h3 class="feat__title">President, Foreign Students Association, Wakamatsu Campus.</h3>
+                <p class="muted">Led a community of about 25 international students at Kyushu Institute of Technology and organised 5 events, including orientations and friendship parties.</p>
+                <a class="pill pill--ghost feat__more" href="leadership/foreign-students-association.html"><span class="pill__icon" aria-hidden="true"></span>Read more</a>
+              </article>
+              <article class="feat">
+                <div class="feat__tile feat__tile--red">
+                  <canvas class="field" data-field aria-hidden="true"></canvas>
+                  <p class="feat__caption">3,249 comments from 10 videos, one dot each.</p>
+                </div>
+                <p class="feat__date">Nov 2022</p>
+                <h3 class="feat__title">GEMASTIK XV, Data Mining.</h3>
+                <p class="muted">Sentiment analysis of TikTok comments on Indonesia's new capital: scraping, a preprocessing pipeline, and a Naive Bayes classifier.</p>
+              </article>
+              <article class="feat">
+                <div class="feat__tile">
+                  <img src="assets/images/project-1-images/img-aiseminar-team.jpg" alt="The AI Seminar team with their water monitoring prototype" loading="lazy" />
+                </div>
+                <p class="feat__date">Aug 2025</p>
+                <h3 class="feat__title">AI Seminar, 1st place for best demonstration.</h3>
+                <p class="muted">Our water quality anomaly detection system on Jetson Nano took first place at Kyutech's AI Seminar final.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT (ref. 7) ============ -->
+      <section class="page page--contact" id="contact" data-title="Contact">
+        <div class="sheet sheet--framed">
+          <div class="affil">
+            <p class="sheet__label"><span class="dot" aria-hidden="true"></span>Affiliations</p>
+            <ul class="affil__list">
+              <li>Kyushu Institute of Technology</li>
+              <li>Yoshida Lab</li>
+              <li>Universitas Hasanuddin</li>
+              <li>Bangkit Academy</li>
+              <li>Rakamin Academy</li>
+            </ul>
+          </div>
+
+          <div class="contact">
+            <ul class="contact__links">
+              <li><a href="mailto:faizahmp11@gmail.com">faizahmp11@gmail.com</a></li>
+              <li><a href="https://linkedin.com/in/faizahmp" target="_blank" rel="noreferrer">LinkedIn</a></li>
+              <li><a href="https://github.com/faizahmp" target="_blank" rel="noreferrer">GitHub</a></li>
+            </ul>
+            <figure class="contact__photo">
+              <img src="assets/images/profile-images/profile-contact.jpg" alt="Faizah under cherry blossoms" loading="lazy" width="900" height="1200" />
+            </figure>
+            <div class="contact__cta">
+              <h2 class="contact__title" tabindex="-1">Let's work<br />together.</h2>
+              <p class="muted">Open to data science roles in Indonesia, Japan or anywhere I can relocate to.</p>
+              <a class="pill pill--red" href="mailto:faizahmp11@gmail.com"><span class="pill__icon" aria-hidden="true"></span>Email me</a>
+            </div>
+            <nav class="contact__nav" aria-label="Footer">
+              <a href="#home" data-goto>Home</a>
+              <a href="#about" data-goto>About</a>
+              <a href="#projects" data-goto>Projects</a>
+              <a href="#publications" data-goto>Publications</a>
+              <a href="#contact" data-goto>Contact</a>
+            </nav>
+          </div>
+          <p class="copyright">© 2026 Faizah Mappanyompa Rukka</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/home.js" defer></script>
+  </body>
+</html>

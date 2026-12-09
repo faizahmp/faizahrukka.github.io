@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Water Quality Anomaly Detection — Faizah Rukka</title>
+    <meta name="description" content="An automated pipeline that reads pH and TDS sensors, flags anomalies with reconstructive reservoir computing on a Jetson Nano, opens a valve to move water, sends LINE alerts and feeds a Streamlit dashboard." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/home.css" />
+    <link rel="stylesheet" href="../assets/css/case.css" />
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the story</a>
+
+    <aside class="rail">
+      <button class="rail__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="visually-hidden">Open menu</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="rail__progress" aria-hidden="true"><span></span></div>
+    </aside>
+
+    <header class="topbar">
+      <a class="wordmark" href="../index.html">Faizah Rukka</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#research">Research &amp; teaching</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+
+    <main class="case">
+      <div class="case__frame">
+        <header class="case__head">
+          <a class="case__back" href="../index.html#projects">All projects</a>
+          <p class="case__date">Aug 2025 <span class="case__award">1st place, best demonstration</span></p>
+          <h1 class="case__title">Water Quality Anomaly Detection.</h1>
+          <p class="case__lede">An automated pipeline that reads pH and TDS sensors, flags anomalies with reconstructive reservoir computing on a Jetson Nano, opens a valve to move water, sends LINE alerts and feeds a Streamlit dashboard.</p>
+          <div class="case__actions">
+            <a class="pill pill--red" href="https://github.com/faizahmp/water-quality-detection" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Repository</a>
+            <a class="pill pill--ghost" href="https://github.com/faizahmp/water-quality-detection/blob/main/Group_J2.pdf" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Slides</a>
+          </div>
+        </header>
+
+        <figure class="case__cover">
+          <img src="../assets/images/project-1-images/img-aiseminar.jpg" alt="The water quality prototype on the demonstration table" />
+        </figure>
+
+        <div class="case__body">
+          <dl class="facts">
+            <div><dt>Date</dt><dd>Aug 2025</dd></div>
+            <div><dt>Course</dt><dd>AI Seminar, Jetson Course, Kyushu Institute of Technology</dd></div>
+            <div><dt>Team</dt><dd>Five members</dd></div>
+            <div><dt>My part</dt><dd>LINE anomaly alerts and remote activation from Streamlit</dd></div>
+            <div><dt>Built with</dt><dd>Jetson Nano, Arduino Nano, pH and TDS sensors, reservoir computing, LINE API, Streamlit</dd></div>
+            <div><dt>Links</dt><dd><a href="https://github.com/faizahmp/water-quality-detection" target="_blank" rel="noreferrer">Repository</a><a href="https://github.com/faizahmp/water-quality-detection/blob/main/Group_J2.pdf" target="_blank" rel="noreferrer">Slides</a></dd></div>
+          </dl>
+          <div class="case__main">
+            <article class="story" id="story" tabindex="-1">
+              <h2>The course</h2>
+              <p>In the second quarter (April to August) at Kyutech, I took the AI Seminar run by Tamukoh Lab. It offered two paths, the Normal Course and the Jetson Course, and I took the Jetson Course. Each lesson came with demo code to practise on:</p>
+              <ul><li>Multi-layer perceptron (3 hours)</li><li><a href="https://www.nvidia.com/en-us/training/" target="_blank" rel="noreferrer">Jetson fundamentals</a> (6 hours)</li><li>Autoencoders, reinforcement learning, GANs, LLMs, attention and reservoir computing (3 hours)</li><li>Final preparation 1 (3 hours)</li><li>Final preparation 2 (3 hours)</li><li>Final presentation (3 hours)</li></ul>
+              <h2>What we built</h2>
+              <p>For the final project we formed groups and chose our own topic. Ours was “Anomaly Detection Using Reconstructive Reservoir Computing for Smart Response Water Distribution Systems”: a water quality monitoring system running on a Jetson Nano. Its main parts were:</p>
+              <ul><li><b>pH sensor</b> measures how acidic or alkaline the water is.</li><li><b>TDS sensor</b> measures dissolved solids such as minerals and metals.</li><li><b>Jetson Nano</b> collects the sensor data and sends it to the server.</li><li><b>Reconstructive reservoir computing</b> is the model that learns normal behaviour and spots anomalies.</li><li><b>LINE API</b> sends notifications to users.</li><li><b>Streamlit</b> is the dashboard for monitoring water quality.</li></ul>
+              <h2>How detection works</h2>
+              <p>The sensors produce analog signals. An Arduino Nano converts them to digital and passes them to the Jetson, which acts as the brain of the system. When the Jetson detects an abnormal water condition, it signals a relay module that opens a valve, letting water flow from the main tank into a second tank. A single power supply runs everything.</p>
+              <figure><img src="../assets/images/project-1-images/img-aiseminar-diagram1.png" alt="Diagram of sensors, Arduino Nano, Jetson Nano, relay, valve and two tanks" loading="lazy" /><figcaption>Diagram 1. Detection and water transfer flow.</figcaption></figure>
+              <h2>Alerts and the dashboard</h2>
+              <p>The Jetson sends pH and TDS readings to the reservoir computing module, which decides whether the water is abnormal. The results go to a PC, where users open the Streamlit interface to watch the system.</p>
+              <p>This is where my part starts. When the system detects an anomaly, such as a pH that is too high or too low or an abnormal TDS value, it sends a LINE notification like “pH Anomaly Detected” or “TDS Anomaly Detected.” From Streamlit, users can also trigger the system remotely: the command goes back through the reservoir computing module to the hardware.</p>
+              <figure><img src="../assets/images/project-1-images/img-aiseminar-diagram2.png" alt="Diagram of LINE notifications and the Streamlit dashboard" loading="lazy" /><figcaption>Diagram 2. Notification alerts and dashboard.</figcaption></figure>
+              <h2>Result</h2>
+              <p>The system learned to recognise abnormal patterns in the TDS signal and set its threshold automatically. That makes it more flexible and accurate than older methods, where the threshold has to be set by hand.</p>
+              <div class="pair"><figure><img src="../assets/images/project-1-images/img-aiseminar-jetson and module.jpg" alt="Jetson Nano wired to the relay module" loading="lazy" /><figcaption>Jetson Nano and module.</figcaption></figure><figure><img src="../assets/images/project-1-images/img-aiseminar-sensors.jpg" alt="pH and TDS sensors placed in the water tank" loading="lazy" /><figcaption>pH and TDS sensor placement.</figcaption></figure></div>
+              <figure><img src="../assets/images/project-1-images/img-aiseminar-team.jpg" alt="The team with the prototype after winning" loading="lazy" /><figcaption>We won first place. Team members: Tu, Umang, Prerna, Ray and Faizah.</figcaption></figure>
+            </article>
+          </div>
+        </div>
+
+        <a class="next" href="project-cardiovascular.html">
+          <span class="next__label">Next project</span>
+          <span class="next__title">Cardiovascular Disease Detection</span>
+        </a>
+
+        <footer class="case__foot">
+          <span>© 2026 Faizah Mappanyompa Rukka</span>
+          <a href="../index.html#contact">Get in touch</a>
+        </footer>
+      </div>
+    </main>
+
+    <script src="../assets/js/case.js" defer></script>
+  </body>
+</html>

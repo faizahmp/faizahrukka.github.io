@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Credit Risk Prediction — Faizah Rukka</title>
+    <meta name="description" content="Exploratory analysis of loan data to find borrower risk factors, then Decision Tree, Random Forest and XGBoost compared to predict loan grade. XGBoost reached 97.61%." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/home.css" />
+    <link rel="stylesheet" href="../assets/css/case.css" />
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the story</a>
+
+    <aside class="rail">
+      <button class="rail__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="visually-hidden">Open menu</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="rail__progress" aria-hidden="true"><span></span></div>
+    </aside>
+
+    <header class="topbar">
+      <a class="wordmark" href="../index.html">Faizah Rukka</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#research">Research &amp; teaching</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+
+    <main class="case">
+      <div class="case__frame">
+        <header class="case__head">
+          <a class="case__back" href="../index.html#projects">All projects</a>
+          <p class="case__date">Sep 2023 </p>
+          <h1 class="case__title">Customer Credit Risk Prediction.</h1>
+          <p class="case__lede">Exploratory analysis of loan data to find borrower risk factors, then Decision Tree, Random Forest and XGBoost compared to predict loan grade. XGBoost reached 97.61%.</p>
+          <div class="case__actions">
+            <a class="pill pill--red" href="https://github.com/faizahmp/credit-score-prediction/tree/main" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Repository</a>
+          </div>
+        </header>
+
+        <figure class="case__cover">
+          <img src="https://miro.medium.com/v2/1*i8NHmsVH7cjPdQSjUfdXag.jpeg" alt="Credit score illustration" />
+        </figure>
+
+        <div class="case__body">
+          <dl class="facts">
+            <div><dt>Date</dt><dd>Sep 2023</dd></div>
+            <div><dt>Goal</dt><dd>Predict credit risk (loan grade) from loan data</dd></div>
+            <div><dt>Result</dt><dd>XGBoost, 97.61% accuracy</dd></div>
+            <div><dt>Built with</dt><dd>Python, pandas, scikit-learn, XGBoost</dd></div>
+            <div><dt>Links</dt><dd><a href="https://github.com/faizahmp/credit-score-prediction/tree/main" target="_blank" rel="noreferrer">Repository</a></dd></div>
+          </dl>
+          <div class="case__main">
+            <article class="story" id="story" tabindex="-1">
+              <h2>The problem</h2>
+              <p>The goal is a machine learning model that predicts credit risk from loan data.</p>
+              <h2>Cleaning</h2>
+              <p>I checked for duplicate rows, removed columns that were unhelpful or mostly missing, and kept a focused set of features: borrower income, loan amount, interest rate, instalment, loan grade, home ownership, payment variables and other financial indicators. Descriptive statistics and a correlation heatmap showed how the numerical features relate.</p>
+              <h2>Exploring the data</h2>
+              <p>Most customers are in grade B, followed by grade C. Grades F and G have the fewest, so high-risk grades are much rarer in the data.</p>
+              <figure><img src="../assets/images/project-6-images/img-project6-customers grade.png" alt="Bar chart of customers by loan grade" loading="lazy" /><figcaption>Customers by grade. Grade B, a lower-risk grade, is the largest.</figcaption></figure>
+              <p>Some loan variables are strongly correlated, such as loan amount, funded amount and instalment, and so are payment variables like total payment, total payment to investors and total principal received. These features carry similar information and may affect the model in similar ways.</p>
+              <figure><img src="../assets/images/project-6-images/img-project6-cmloan.png" alt="Correlation matrix of loan features" loading="lazy" /><figcaption>Correlation matrix of the loan features.</figcaption></figure>
+              <h2>Preprocessing and modelling</h2>
+              <p>Numerical columns such as income, loan amount, interest rate, instalment, recoveries and payments were standardised with StandardScaler. Categorical columns such as grade, home ownership and term were label-encoded. The final models use the selected numerical features to predict grade.</p>
+              <p>Most customers have a mortgage, followed by renters, with far fewer owning their home outright. Categories like OTHER, NONE and ANY are very rare.</p>
+              <figure><img src="../assets/images/project-6-images/img-project6-homeowner.png" alt="Bar chart of customers by home ownership type" loading="lazy" /><figcaption>Customers by home ownership type.</figcaption></figure>
+            </article>
+          </div>
+        </div>
+
+        <a class="next" href="project-emergenz.html">
+          <span class="next__label">Next project</span>
+          <span class="next__title">EmergenZ</span>
+        </a>
+
+        <footer class="case__foot">
+          <span>© 2026 Faizah Mappanyompa Rukka</span>
+          <a href="../index.html#contact">Get in touch</a>
+        </footer>
+      </div>
+    </main>
+
+    <script src="../assets/js/case.js" defer></script>
+  </body>
+</html>

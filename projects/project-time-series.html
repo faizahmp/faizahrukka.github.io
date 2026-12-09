@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Forecasting and Segmentation — Faizah Rukka</title>
+    <meta name="description" content="ARIMA forecasts of daily product sales for demand planning, built during a virtual internship with Rakamin Academy and Kalbe Nutritionals." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/home.css" />
+    <link rel="stylesheet" href="../assets/css/case.css" />
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the story</a>
+
+    <aside class="rail">
+      <button class="rail__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="visually-hidden">Open menu</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="rail__progress" aria-hidden="true"><span></span></div>
+    </aside>
+
+    <header class="topbar">
+      <a class="wordmark" href="../index.html">Faizah Rukka</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#research">Research &amp; teaching</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+
+    <main class="case">
+      <div class="case__frame">
+        <header class="case__head">
+          <a class="case__back" href="../index.html#projects">All projects</a>
+          <p class="case__date">Oct 2023 </p>
+          <h1 class="case__title">Sales Forecasting and Segmentation.</h1>
+          <p class="case__lede">ARIMA forecasts of daily product sales for demand planning, built during a virtual internship with Rakamin Academy and Kalbe Nutritionals.</p>
+          <div class="case__actions">
+            <a class="pill pill--red" href="https://github.com/faizahmp/Time-Series-Prediction-and-Segmentation-Customer" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Repository</a>
+          </div>
+        </header>
+
+        <figure class="case__cover">
+          <img src="../assets/images/project-4-images/img-timeseries.png" alt="Daily sales time series chart" />
+        </figure>
+
+        <div class="case__body">
+          <dl class="facts">
+            <div><dt>Date</dt><dd>Oct 2023</dd></div>
+            <div><dt>Context</dt><dd>Virtual internship, Rakamin Academy with Kalbe Nutritionals</dd></div>
+            <div><dt>Result</dt><dd>MAE about 12 units, RMSE 15.47</dd></div>
+            <div><dt>Built with</dt><dd>Python, pandas, statsmodels ARIMA, K-Means</dd></div>
+            <div><dt>Links</dt><dd><a href="https://github.com/faizahmp/Time-Series-Prediction-and-Segmentation-Customer" target="_blank" rel="noreferrer">Repository</a></dd></div>
+          </dl>
+          <div class="case__main">
+            <article class="story" id="story" tabindex="-1">
+              <h2>The data</h2>
+              <p>This was my one-month, project-based virtual internship in Rakamin Academy's Data Science program with Kalbe Nutritionals. We received four datasets (customers, products, stores and transactions) and merged them into one transaction-level table with customer, product and store details for every sale: 5,020 rows.</p>
+              <figure><img src="../assets/images/project-4-images/img-arimamodel-segmentation.png" alt="Overview of the customer, product, store and transaction tables" loading="lazy" /><figcaption>The four datasets: customers, products, stores and transactions.</figcaption></figure>
+              <h2>Forecasting daily sales</h2>
+              <p>I built a daily sales table by grouping transactions by date and summing quantity, then examined trend, seasonality, stationarity and autocorrelation before splitting it into training and test sets. An ARIMA model trained on the first part predicted daily quantity, and I compared its predictions with the test data using RMSE and MAE.</p>
+              <figure><img src="../assets/images/project-4-images/img-timeseriesresult-.png" alt="Stationarity test output and train-test split" loading="lazy" /></figure>
+              <h2>Result</h2>
+              <p>The stationarity test gave a p-value of 0.000000, so the daily quantity series is stationary and suitable for time series modelling. The split used 292 days for training and 73 for testing.</p>
+              <p>The final ARIMA model's MAE is about 12 units and its RMSE about 15.47, which shows some larger errors. In the final plot, training data, actual test data (red) and predictions (black) line up on the general daily pattern, though the forecast is not perfectly accurate.</p>
+              <figure><img src="../assets/images/project-4-images/img-arimamodel-results.png" alt="Training data, actual test data and ARIMA predictions plotted over time" loading="lazy" /><figcaption>Training data, actual test data and ARIMA predictions.</figcaption></figure>
+            </article>
+          </div>
+        </div>
+
+        <a class="next" href="project-bike-dashboard.html">
+          <span class="next__label">Next project</span>
+          <span class="next__title">Bike Rental Dashboard</span>
+        </a>
+
+        <footer class="case__foot">
+          <span>© 2026 Faizah Mappanyompa Rukka</span>
+          <a href="../index.html#contact">Get in touch</a>
+        </footer>
+      </div>
+    </main>
+
+    <script src="../assets/js/case.js" defer></script>
+  </body>
+</html>

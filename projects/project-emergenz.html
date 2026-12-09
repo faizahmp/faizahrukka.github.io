@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EmergenZ — Faizah Rukka</title>
+    <meta name="description" content="An Android emergency response app built as a Bangkit capstone. I worked on the machine learning side: a model that sorts Indonesian news into emergency themes so the app can recommend the right services." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/home.css" />
+    <link rel="stylesheet" href="../assets/css/case.css" />
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the story</a>
+
+    <aside class="rail">
+      <button class="rail__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="visually-hidden">Open menu</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="rail__progress" aria-hidden="true"><span></span></div>
+    </aside>
+
+    <header class="topbar">
+      <a class="wordmark" href="../index.html">Faizah Rukka</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#research">Research &amp; teaching</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+
+    <main class="case">
+      <div class="case__frame">
+        <header class="case__head">
+          <a class="case__back" href="../index.html#projects">All projects</a>
+          <p class="case__date">Jun 2023 </p>
+          <h1 class="case__title">EmergenZ.</h1>
+          <p class="case__lede">An Android emergency response app built as a Bangkit capstone. I worked on the machine learning side: a model that sorts Indonesian news into emergency themes so the app can recommend the right services.</p>
+          <div class="case__actions">
+            <a class="pill pill--red" href="https://github.com/orgs/EmergenZ-Team/repositories" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Repository</a>
+          </div>
+        </header>
+
+        <figure class="case__cover case__cover--logo">
+          <img src="../assets/images/project-7-images/img-emergenz-logo.png" alt="EmergenZ logo" />
+        </figure>
+
+        <div class="case__body">
+          <dl class="facts">
+            <div><dt>Date</dt><dd>Jun 2023</dd></div>
+            <div><dt>Context</dt><dd>Bangkit Academy capstone</dd></div>
+            <div><dt>Team</dt><dd>Machine learning, mobile and cloud teammates</dd></div>
+            <div><dt>Built with</dt><dd>TensorFlow, word embeddings, Bidirectional LSTM</dd></div>
+            <div><dt>Links</dt><dd><a href="https://github.com/orgs/EmergenZ-Team/repositories" target="_blank" rel="noreferrer">Repository</a></dd></div>
+          </dl>
+          <div class="case__main">
+            <article class="story" id="story" tabindex="-1">
+              <h2>The app</h2>
+              <p>EmergenZ helps people respond to incidents that can happen at any time. It gives real-time information, alerts and emergency response for incidents common in Indonesia, such as traffic accidents, earthquakes, floods and fires, along with guidance on what to do.</p>
+              <div class="phones"><figure><img src="../assets/images/project-7-images/img-emergenz-login.jpg" alt="EmergenZ sign-up screen" loading="lazy" /><figcaption>Sign up.</figcaption></figure><figure><img src="../assets/images/project-7-images/img-emergenz-menu.jpg" alt="Home screen with a large emergency call button over a map" loading="lazy" /><figcaption>Tap the button three times to call the nearest emergency number.</figcaption></figure><figure><img src="../assets/images/project-7-images/img-emergenz-menu-2.jpg" alt="List of emergency numbers, including 112 and nearby fire stations" loading="lazy" /><figcaption>Emergency numbers nearby, from 112 to local fire stations.</figcaption></figure><figure><img src="../assets/images/project-7-images/img-emergenz-menu-3.jpg" alt="Dialog asking the user to confirm the call" loading="lazy" /><figcaption>A quick check before the call goes through.</figcaption></figure></div>
+              <h2>Why we built it</h2>
+              <p>We surveyed public awareness of emergency numbers. People said the numbers are hard to remember, especially in a panic, and that calls sometimes do not connect right away. Our answer was an Android app that helps people and communities in emergencies.</p>
+              <h2>The machine learning part</h2>
+              <p>On the ML side we built an Indonesian news classification and recommendation system. It takes article text, mainly titles and keywords, and sorts each article into one of three emergency themes (fire, crime, and health or hospital) so the app can recommend relevant categories and services.</p>
+              <figure><img src="../assets/images/project-7-images/img-project-7-MLfeature.png" alt="Overview of the article classification feature" loading="lazy" /><figcaption>The article classification feature.</figcaption></figure>
+              <p>The recommended articles appear in the app’s Article tab, grouped by theme.</p>
+              <div class="phones"><figure><img src="../assets/images/project-7-images/img-emergenz-feature-1.jpg" alt="Feed of emergency news articles" loading="lazy" /><figcaption>The article feed.</figcaption></figure><figure><img src="../assets/images/project-7-images/img-emergenz-feature-2.jpg" alt="Article about a fire in Blitar" loading="lazy" /><figcaption>A fire article.</figcaption></figure><figure><img src="../assets/images/project-7-images/img-emergenz-feature-3.jpg" alt="Article about a theft in Tangerang" loading="lazy" /><figcaption>A crime article.</figcaption></figure></div>
+            </article>
+          </div>
+        </div>
+
+        <a class="next" href="project-water-quality.html">
+          <span class="next__label">Next project</span>
+          <span class="next__title">Water Quality Anomaly Detection</span>
+        </a>
+
+        <footer class="case__foot">
+          <span>© 2026 Faizah Mappanyompa Rukka</span>
+          <a href="../index.html#contact">Get in touch</a>
+        </footer>
+      </div>
+    </main>
+
+    <script src="../assets/js/case.js" defer></script>
+  </body>
+</html>

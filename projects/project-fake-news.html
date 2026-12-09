@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fake News Detection — Faizah Rukka</title>
+    <meta name="description" content="A TFX pipeline on the WELFake dataset: preprocessing, a neural text classifier on news titles, and evaluation by AUC and confusion matrix. 89.79% validation accuracy." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/home.css" />
+    <link rel="stylesheet" href="../assets/css/case.css" />
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the story</a>
+
+    <aside class="rail">
+      <button class="rail__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="visually-hidden">Open menu</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="rail__progress" aria-hidden="true"><span></span></div>
+    </aside>
+
+    <header class="topbar">
+      <a class="wordmark" href="../index.html">Faizah Rukka</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#research">Research &amp; teaching</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+
+    <main class="case">
+      <div class="case__frame">
+        <header class="case__head">
+          <a class="case__back" href="../index.html#projects">All projects</a>
+          <p class="case__date">Jul 2024 </p>
+          <h1 class="case__title">Fake News Detection.</h1>
+          <p class="case__lede">A TFX pipeline on the WELFake dataset: preprocessing, a neural text classifier on news titles, and evaluation by AUC and confusion matrix. 89.79% validation accuracy.</p>
+          <div class="case__actions">
+            <a class="pill pill--red" href="https://github.com/faizahmp/Fake-News-Detection-MLOps" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Repository</a>
+            <a class="pill pill--ghost" href="https://www.kaggle.com/datasets/saurabhshahane/fake-news-classification" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Dataset</a>
+          </div>
+        </header>
+
+        <div class="case__cover case__cover--type fit-line" style="--fit: 9.5" aria-hidden="true"><span>Fake</span><span>News</span><span>Detection</span></div>
+
+        <div class="case__body">
+          <dl class="facts">
+            <div><dt>Date</dt><dd>Jul 2024</dd></div>
+            <div><dt>Type</dt><dd>MLOps, NLP text classification</dd></div>
+            <div><dt>Result</dt><dd>89.79% validation accuracy</dd></div>
+            <div><dt>Built with</dt><dd>TensorFlow, TFX, TensorFlow Model Analysis, TensorBoard, TensorFlow Serving, Docker</dd></div>
+            <div><dt>Links</dt><dd><a href="https://github.com/faizahmp/Fake-News-Detection-MLOps" target="_blank" rel="noreferrer">Repository</a><a href="https://www.kaggle.com/datasets/saurabhshahane/fake-news-classification" target="_blank" rel="noreferrer">Dataset</a></dd></div>
+          </dl>
+          <div class="case__main">
+            <article class="story" id="story" tabindex="-1">
+              <h2>The data</h2>
+              <p>The project uses the WELFake fake news dataset, which has news titles, article text and a label saying whether each item is fake or real. I removed unneeded columns, dropped missing values and saved the result as dataset/WELFake_Dataset.csv. The model uses the title as its input and the label as its target.</p>
+              <h2>Validation and preprocessing</h2>
+              <p>In the TFX pipeline, CsvExampleGen reads the CSV and splits it into training and evaluation sets. StatisticsGen summarises the data, SchemaGen describes the expected format, and ExampleValidator checks for anomalies and invalid values.</p>
+              <p>Transform then lowercases the titles and converts labels to float32, producing features the model can use directly.</p>
+              <h2>The model</h2>
+              <p>The Trainer builds a TensorFlow model with text vectorisation, an embedding layer, pooling, dense layers and a sigmoid output for binary classification. It learns patterns in titles that suggest whether a story is fake, using binary cross-entropy loss, the Adam optimiser and binary accuracy. TensorBoard logging, early stopping and checkpointing keep the best model.</p>
+              <h2>Evaluation and serving</h2>
+              <p>The Resolver finds the latest approved model, and the Evaluator checks the new one against AUC, binary accuracy and the confusion matrix counts. A model that passes the threshold is blessed, and Pusher stores it as a SavedModel in serving_model_dir, ready for TensorFlow Serving through the Dockerfile.</p>
+            </article>
+          </div>
+        </div>
+
+        <a class="next" href="project-time-series.html">
+          <span class="next__label">Next project</span>
+          <span class="next__title">Sales Forecasting and Segmentation</span>
+        </a>
+
+        <footer class="case__foot">
+          <span>© 2026 Faizah Mappanyompa Rukka</span>
+          <a href="../index.html#contact">Get in touch</a>
+        </footer>
+      </div>
+    </main>
+
+    <script src="../assets/js/case.js" defer></script>
+  </body>
+</html>

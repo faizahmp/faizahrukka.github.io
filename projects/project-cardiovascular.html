@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardiovascular Disease Detection — Faizah Rukka</title>
+    <meta name="description" content="A neural network classifier built in TensorFlow and run through a full TFX pipeline, deployed on Railway with TensorFlow Serving, and monitored in Prometheus. 73.57% validation accuracy." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/home.css" />
+    <link rel="stylesheet" href="../assets/css/case.css" />
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the story</a>
+
+    <aside class="rail">
+      <button class="rail__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="visually-hidden">Open menu</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="rail__progress" aria-hidden="true"><span></span></div>
+    </aside>
+
+    <header class="topbar">
+      <a class="wordmark" href="../index.html">Faizah Rukka</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#research">Research &amp; teaching</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+
+    <main class="case">
+      <div class="case__frame">
+        <header class="case__head">
+          <a class="case__back" href="../index.html#projects">All projects</a>
+          <p class="case__date">Jul 2024 </p>
+          <h1 class="case__title">Cardiovascular Disease Detection.</h1>
+          <p class="case__lede">A neural network classifier built in TensorFlow and run through a full TFX pipeline, deployed on Railway with TensorFlow Serving, and monitored in Prometheus. 73.57% validation accuracy.</p>
+          <div class="case__actions">
+            <a class="pill pill--red" href="https://github.com/faizahmp/Cardiovaskular-Detection-MLOps/tree/main" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Repository</a>
+            <a class="pill pill--ghost" href="https://www.kaggle.com/datasets/colewelkins/cardiovascular-disease/data" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Dataset</a>
+          </div>
+        </header>
+
+        <div class="case__cover case__cover--type fit-line" style="--fit: 15.8" aria-hidden="true"><span>Cardiovascular</span><span>Disease</span><span>Detection</span></div>
+
+        <div class="case__body">
+          <dl class="facts">
+            <div><dt>Date</dt><dd>Jul 2024</dd></div>
+            <div><dt>Type</dt><dd>MLOps, binary classification</dd></div>
+            <div><dt>Result</dt><dd>73.57% validation accuracy</dd></div>
+            <div><dt>Built with</dt><dd>TensorFlow, TFX, KerasTuner, TensorFlow Serving, Docker, Prometheus, Railway</dd></div>
+            <div><dt>Links</dt><dd><a href="https://github.com/faizahmp/Cardiovaskular-Detection-MLOps/tree/main" target="_blank" rel="noreferrer">Repository</a><a href="https://www.kaggle.com/datasets/colewelkins/cardiovascular-disease/data" target="_blank" rel="noreferrer">Dataset</a></dd></div>
+          </dl>
+          <div class="case__main">
+            <article class="story" id="story" tabindex="-1">
+              <h2>The data</h2>
+              <p>The project uses the <a href="https://www.kaggle.com/datasets/colewelkins/cardiovascular-disease/data" target="_blank" rel="noreferrer">cardiovascular disease dataset</a> from Kaggle. Each row is a patient, with gender, height, weight, systolic and diastolic blood pressure, cholesterol, glucose, smoking, alcohol use, activity level, age, BMI and blood pressure category. The target column, cardio, says whether the patient has cardiovascular disease.</p>
+              <h2>Why it matters</h2>
+              <p>Cardiovascular diseases (CVDs) are disorders of the heart and blood vessels, including coronary heart disease, cerebrovascular disease and rheumatic heart disease. Major risk factors include an unhealthy diet, high cholesterol, physical inactivity and alcohol. Identifying risk early helps prevent premature death, and a machine learning model can be a first step in telling whether someone may have the disease.</p>
+              <h2>Ingestion and validation</h2>
+              <p>The pipeline starts with TFX CsvExampleGen, which reads the CSV, converts it into TensorFlow examples and splits it 80:20 into training and evaluation data.</p>
+              <p>StatisticsGen then computes statistics, SchemaGen infers a schema of feature names, types and value patterns, and ExampleValidator checks for anomalies, missing values and unexpected behaviour, so the model trains on clean, consistent data.</p>
+              <h2>Preprocessing</h2>
+              <p>The Transform component scales numerical features such as height, weight, blood pressure, age, BMI, cholesterol and glucose into a normalised range. Categorical features like blood pressure category are turned into vocabulary and one-hot encodings, and the cardio label is prepared for training.</p>
+              <figure><img src="../assets/images/project-2-images/img-project-cardiovaskular.png" alt="TFX pipeline diagram from data ingestion to serving and monitoring" loading="lazy" /><figcaption>The MLOps workflow with TFX.</figcaption></figure>
+              <h2>Tuning, training and evaluation</h2>
+              <p>KerasTuner searches for the best number of dense layers, units per layer, dropout rate and learning rate, judged by validation binary accuracy. The Trainer then builds the network in TensorFlow and Keras: the transformed features pass through dense ReLU layers into a sigmoid output that gives the probability of disease.</p>
+              <p>TensorFlow Model Analysis evaluates the model on AUC, precision, recall, binary accuracy and the confusion matrix counts, and compares it with the previously approved model. Only a model that meets the conditions is “blessed.”</p>
+              <h2>Deployment and monitoring</h2>
+              <p>Pusher exports the blessed model as a SavedModel. A Dockerfile copies it into a TensorFlow Serving container under the name cardiovaskular-model, so other applications can request predictions over a REST API. Prometheus scrapes the serving metrics endpoint to track request counts and service activity, showing whether the model is running and how it is used.</p>
+            </article>
+          </div>
+        </div>
+
+        <a class="next" href="project-fake-news.html">
+          <span class="next__label">Next project</span>
+          <span class="next__title">Fake News Detection</span>
+        </a>
+
+        <footer class="case__foot">
+          <span>© 2026 Faizah Mappanyompa Rukka</span>
+          <a href="../index.html#contact">Get in touch</a>
+        </footer>
+      </div>
+    </main>
+
+    <script src="../assets/js/case.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bike Rental Dashboard — Faizah Rukka</title>
+    <meta name="description" content="An interactive Streamlit dashboard that answers who rents bikes and when, across seasons, weather, working days and hours." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/home.css" />
+    <link rel="stylesheet" href="../assets/css/case.css" />
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the story</a>
+
+    <aside class="rail">
+      <button class="rail__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="visually-hidden">Open menu</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="rail__progress" aria-hidden="true"><span></span></div>
+    </aside>
+
+    <header class="topbar">
+      <a class="wordmark" href="../index.html">Faizah Rukka</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#research">Research &amp; teaching</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#leadership">Leadership</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+
+    <main class="case">
+      <div class="case__frame">
+        <header class="case__head">
+          <a class="case__back" href="../index.html#projects">All projects</a>
+          <p class="case__date">Oct 2023 </p>
+          <h1 class="case__title">Bike Rental Dashboard.</h1>
+          <p class="case__lede">An interactive Streamlit dashboard that answers who rents bikes and when, across seasons, weather, working days and hours.</p>
+          <div class="case__actions">
+            <a class="pill pill--red" href="https://dashboard-rental-bike-systems-bk7umabzghc6ebqspkilfs.streamlit.app/" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Live dashboard</a>
+            <a class="pill pill--ghost" href="https://github.com/faizahmp/dashboard-rental-bike-systems/tree/main" target="_blank" rel="noreferrer"><span class="pill__icon" aria-hidden="true"></span>Repository</a>
+          </div>
+        </header>
+
+        <figure class="case__cover">
+          <img src="../assets/images/project-5-images/img-dashboard.png" alt="The bike rental Streamlit dashboard" />
+        </figure>
+
+        <div class="case__body">
+          <dl class="facts">
+            <div><dt>Date</dt><dd>Oct 2023</dd></div>
+            <div><dt>Questions</dt><dd>Who rents bikes, and at what times are rentals highest and lowest?</dd></div>
+            <div><dt>Built with</dt><dd>Python, pandas, Streamlit</dd></div>
+            <div><dt>Links</dt><dd><a href="https://dashboard-rental-bike-systems-bk7umabzghc6ebqspkilfs.streamlit.app/" target="_blank" rel="noreferrer">Live dashboard</a><a href="https://github.com/faizahmp/dashboard-rental-bike-systems/tree/main" target="_blank" rel="noreferrer">Repository</a></dd></div>
+          </dl>
+          <div class="case__main">
+            <article class="story" id="story" tabindex="-1">
+              <h2>Two questions</h2>
+              <p>The dashboard answers two business questions: what do bike users look like, and at what times are rentals highest and lowest? You can also <a href="https://dashboard-rental-bike-systems-bk7umabzghc6ebqspkilfs.streamlit.app/" target="_blank" rel="noreferrer">open the live dashboard</a>.</p>
+              <h2>Season</h2>
+              <p>Rentals are highest in summer, followed by spring and fall, and lowest in winter. Season strongly shapes rental behaviour, with warmer months attracting more riders.</p>
+              <figure><img src="../assets/images/project-5-images/img-project5-season.png" alt="Bar chart of rentals by season" loading="lazy" /></figure>
+              <h2>Weather</h2>
+              <p>Most rentals happen in clear weather. They drop sharply in mist or cloud, fall much lower in light rain or snow, and almost stop in heavy rain or snow.</p>
+              <figure><img src="../assets/images/project-5-images/img-project5-weather.png" alt="Bar chart of rentals by weather condition" loading="lazy" /></figure>
+              <h2>Working days</h2>
+              <p>Rentals are higher on working days than on days off, especially in summer, which suggests many people ride for daily activities such as commuting.</p>
+              <figure><img src="../assets/images/project-5-images/img-project5-workingdayandseason.png" alt="Bar chart of rentals by working day and season" loading="lazy" /></figure>
+              <h2>Hours</h2>
+              <p>Rental activity peaks at 19:00, followed by 20:00, 21:00, 22:00 and 23:00. It is lowest at 04:00, then 03:00, 02:00, 01:00 and 00:00. People rent bikes most in the evening and hardly at all late at night or in the early morning.</p>
+              <figure><img src="../assets/images/project-5-images/img-project5-mostlesshours.png" alt="Charts of the most and least popular rental hours" loading="lazy" /></figure>
+            </article>
+          </div>
+        </div>
+
+        <a class="next" href="project-credit-score.html">
+          <span class="next__label">Next project</span>
+          <span class="next__title">Customer Credit Risk Prediction</span>
+        </a>
+
+        <footer class="case__foot">
+          <span>© 2026 Faizah Mappanyompa Rukka</span>
+          <a href="../index.html#contact">Get in touch</a>
+        </footer>
+      </div>
+    </main>
+
+    <script src="../assets/js/case.js" defer></script>
+  </body>
+</html>
